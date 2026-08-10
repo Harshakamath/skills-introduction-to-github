@@ -89,7 +89,7 @@ jobs:
             exit 1
           fi
         env:
-          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_BODY: ${{ github.event.pull_request.body || github.event.pull_request.title }}
 
       - name: Update comment - step results
         uses: GrantBirki/comment@v2.1.1
